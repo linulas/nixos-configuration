@@ -336,6 +336,21 @@ in
     ]
   );
 
+  # NOTE: Hyprland ignores ~/.config/autostart, so OpenRGB's own "start at login" never fires.
+  # Apply the profile through the openrgb.service SDK server instead.
+  systemd.user.services.openrgb-profile = {
+    description = "Apply OpenRGB profile";
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    unitConfig.ConditionUser = env.nixUser;
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${config.services.hardware.openrgb.package}/bin/openrgb --profile Lila";
+      Restart = "on-failure";
+      RestartSec = 3;
+    };
+  };
+
   security = {
     polkit.enable = true;
     rtkit.enable = true;
