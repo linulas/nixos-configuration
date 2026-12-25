@@ -232,7 +232,14 @@ in
     thunar-volman
     tree-sitter
     xclip
-    pkgsUnstable.ulauncher
+    # Python 3.14 removed ast.Num, which broke the built-in calculator ("Invalid expression")
+    (pkgsUnstable.ulauncher.overrideAttrs (old: {
+      postPatch = old.postPatch + ''
+        substituteInPlace ulauncher/search/calc/CalcMode.py \
+          --replace-fail 'isinstance(node, ast.Num)' 'isinstance(node, ast.Constant)' \
+          --replace-fail 'node.n)' 'node.value)'
+      '';
+    }))
     unrar
     unzip
     vulkan-tools
