@@ -27,9 +27,6 @@
         config = {
           allowUnfree = true;
           allowUnsupportedSystem = true;
-          permittedInsecurePackages = [
-            "nexusmods-app-unfree-0.21.1"
-          ];
         };
       };
       env = import ./local/env.nix; # NOTE: Untracked file, must be added manually

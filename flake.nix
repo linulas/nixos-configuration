@@ -41,9 +41,6 @@
           allowUnfree = true;
           allowUnfreePredicate = (pkg: true);
           pulseaudio = true;
-          permittedInsecurePackages = [
-            "nexusmods-app-unfree-0.21.1"
-          ];
         };
       };
 

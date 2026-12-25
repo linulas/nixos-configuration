@@ -39,7 +39,6 @@ in
       marksman
       multiviewer-for-f1
       netcoredbg
-      nexusmods-app-unfree
       nixpkgs-fmt
       nodejs_24
       obsidian
