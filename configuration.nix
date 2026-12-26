@@ -23,7 +23,7 @@ in
   # Pinned to the default stable kernel: linuxPackages_latest (7.2.x) broke the
   # nvidia 595.71.05 module build (implicit strncpy / missing <string.h>).
   boot.kernelPackages = pkgs.linuxPackages;
-  boot.supportedFilesystems = [ "ntfs" ];
+  boot.supportedFilesystems = [ "ntfs-3g" ];
   boot.extraModulePackages = with config.boot.kernelPackages; [
     v4l2loopback
   ];
@@ -220,7 +220,6 @@ in
     pkgsUnstable.neovim
     networkmanagerapplet
     nil
-    nitrogen
     pasystray
     protonup-ng
     pwvucontrol
@@ -232,14 +231,7 @@ in
     thunar-volman
     tree-sitter
     xclip
-    # Python 3.14 removed ast.Num, which broke the built-in calculator ("Invalid expression")
-    (pkgsUnstable.ulauncher.overrideAttrs (old: {
-      postPatch = old.postPatch + ''
-        substituteInPlace ulauncher/search/calc/CalcMode.py \
-          --replace-fail 'isinstance(node, ast.Num)' 'isinstance(node, ast.Constant)' \
-          --replace-fail 'node.n)' 'node.value)'
-      '';
-    }))
+    pkgsUnstable.ulauncher
     unrar
     unzip
     vulkan-tools
@@ -248,14 +240,6 @@ in
     zsh-powerlevel10k
     libimobiledevice
     ifuse # optional, to mount using 'ifuse'
-
-    # Strip ambient cap_sys_nice (inherited from the Hyprland wrapper) before
-    # launching Steam, otherwise Steam's bundled bwrap 0.11+ aborts with:
-    #   "Unexpected capabilities but not setuid, old file caps config?"
-    (writeShellScriptBin "steam" ''
-      exec ${util-linux}/bin/setpriv --ambient-caps -all -- \
-        ${config.programs.steam.package}/bin/steam "$@"
-    '')
   ];
 
   environment.variables =
@@ -361,7 +345,6 @@ in
   security = {
     polkit.enable = true;
     rtkit.enable = true;
-    wrappers.Hyprland.capabilities = pkgs.lib.mkForce "";
   };
 
   virtualisation.docker = {
